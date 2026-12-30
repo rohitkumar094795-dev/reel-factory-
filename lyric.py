@@ -58,7 +58,7 @@ def render(pics, lines, song=None, out="lyric.mp4"):
     else:
         audio, sound = ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"], []
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-        "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *audio, "-map", "0:v", "-map", "1:a", *sound, "-vf", "ass=lyric.ass", "-t", str(total),
+        "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *audio, "-map", "0:v", "-map", "1:a", *sound, "-t", str(total),
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     images = [cover(f) for f in pics]
