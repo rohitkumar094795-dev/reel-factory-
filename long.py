@@ -67,7 +67,7 @@ def run():
     main.ff("-ss", str(a), "-t", str(b - a), "-i", song, "-vn", "-ac", "2", "one.wav")
     start = lyric.best_start("one.wav", TOTAL)       # gaane ka sabse zordaar hissa
     main.ff("-ss", str(start), "-t", str(TOTAL), "-i", "one.wav", "seg@0.wav")
-    lines = lyric.LINES[hist.get("count", 0) % len(lyric.LINES)] + lyric.LINES[(hist.get("count", 0) + 1) % len(lyric.LINES)]
+    lines = [""] * N                       # screen par koi text nahi
     lyric.render(pics, lines, "seg@0.wav", "long.mp4")
     if os.path.getsize("long.mp4") > 49_000_000:
         raise RuntimeError("Video 50 MB se badi hai")
