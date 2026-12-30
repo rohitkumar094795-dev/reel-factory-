@@ -147,13 +147,12 @@ def render(clips, lengths, words, voice, out="reel.mp4"):
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p", part)
         parts.append(part)
     open("list.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
-    write_ass(words, "subs.ass")
     inputs = ["-f", "concat", "-safe", "0", "-i", "list.txt", "-i", voice]
     audio = "[1:a]apad[a]"
     if os.path.exists("music.mp3"):   # apna copyright-free music repo mein daalein
         inputs += ["-stream_loop", "-1", "-i", "music.mp3"]
         audio = "[2:a]volume=0.10[m];[1:a]apad[v];[v][m]amix=inputs=2:duration=first:normalize=0[a]"
-    ff(*inputs, "-filter_complex", "[0:v]ass=subs.ass[vid];" + audio,
+    ff(*inputs, "-filter_complex", "[0:v]null[vid];" + audio,
        "-map", "[vid]", "-map", "[a]", "-t", f"{sum(lengths):.3f}",
        "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-maxrate", "6M", "-bufsize", "12M",
        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", out)
